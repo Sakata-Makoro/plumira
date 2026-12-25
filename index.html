@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plumira · AI 聊天助手</title>
+<title>Plumira · AI 聊天助手（Windows / Android）</title>
 <style>
 :root { --brand:#4b3fbf; --ink:#1f2328; --muted:#6b7280; --bg:#ffffff; }
 * { box-sizing: border-box; }
@@ -21,10 +21,18 @@ a { color: var(--brand); }
 .btn { display:inline-block; background:var(--brand); color:#fff !important; text-decoration:none;
   padding: 12px 22px; border-radius: 10px; font-weight:600; }
 .btn:hover { opacity:.92; }
+.btn.alt { background:#fff; color:var(--brand) !important; border:1px solid var(--brand); }
+.btn.alt:hover { background:#f5f3ff; opacity:1; }
 .hero { text-align:center; padding: 24px 0 8px; }
 .hero img { width: 132px; height: 132px; border-radius: 28px; }
 .hero h1 { font-size: 38px; margin-top: 14px; }
 .hero .tag { color: var(--muted); font-size: 16px; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:22px 0 10px; }
+.platforms { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0; }
+.platform-card { border:1px solid #e6e8ee; border-radius:12px; padding:16px 18px; text-align:left; }
+.platform-card b { display:block; font-size:16px; margin-bottom:4px; }
+.platform-card p { margin:4px 0 8px; color:var(--muted); font-size:14px; }
+.small { color:var(--muted); font-size:13px; }
 .features { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:14px; margin: 28px 0; }
 .card { border:1px solid #e6e8ee; border-radius: 12px; padding: 16px 18px; }
 .card b { display:block; margin-bottom:4px; }
@@ -36,11 +44,33 @@ footer { border-top:1px solid #e6e8ee; margin-top: 40px; padding-top: 18px; colo
 <div class="hero">
   <img src="./assets/icon.png" alt="Plumira">
   <h1>Plumira</h1>
-  <p class="tag">AI 聊天助手 · 接入你自己配置的模型</p>
-  <p style="margin-top:22px"><a class="btn" href="https://apps.microsoft.com/detail/9NRCXNZ6DJ6P" target="_blank" rel="noopener">在 Microsoft Store 中获取</a></p>
-  <p class="muted">Windows 10 / 11 64 位 · 免费 · 无需注册账号<br>
-  <a href="./downloads/Plumira-Setup-1.4.0.exe">备用下载：安装包 1.4.0</a></p>
+  <p class="tag">AI 聊天助手 · Windows 与 Android · 接入你自己配置的模型</p>
+  <div class="actions">
+    <a class="btn" href="https://apps.microsoft.com/detail/9NRCXNZ6DJ6P" target="_blank" rel="noopener">Windows · Microsoft Store</a>
+    <a class="btn alt" href="https://github.com/Sakata-Makoro/plumira/releases/download/v1.4.2/Plumira-Android-1.4.2.apk">Android · 下载 APK</a>
+  </div>
+  <p class="muted">Windows 10 / 11 64 位 · Android 7.0+ · 免费 · 无需注册账号<br>
+  <a href="https://github.com/Sakata-Makoro/plumira/releases/download/v1.4.2/Plumira-Setup-1.4.2.exe">Windows 备用安装包 1.4.2</a></p>
 </div>
+
+<h2>1.4.2 更新</h2>
+<p>支持导入 DeepSeek 聊天记录（chat_sessions JSON / 导出 ZIP，包含思考内容与图片附件），并新增「导出 DeepSeek 格式」ZIP。原有的 Plumira 备份导入 / 导出继续保留。</p>
+
+<h2>选择平台</h2>
+<div class="platforms">
+  <div class="platform-card">
+    <b>Windows 10 / 11（64 位）</b>
+    <p>推荐 Microsoft Store 版本，自动更新。备用安装包适合无法访问商店或需要独立安装包的场景。</p>
+    <p><a href="https://apps.microsoft.com/detail/9NRCXNZ6DJ6P" target="_blank" rel="noopener">Microsoft Store</a> · <a href="https://github.com/Sakata-Makoro/plumira/releases/download/v1.4.2/Plumira-Setup-1.4.2.exe">下载 1.4.2 安装包</a></p>
+  </div>
+  <div class="platform-card">
+    <b>Android 7.0+</b>
+    <p>直接下载 APK 安装。首次安装需要在系统设置中允许当前浏览器或文件管理器“安装未知应用”。</p>
+    <p><a href="https://github.com/Sakata-Makoro/plumira/releases/download/v1.4.2/Plumira-Android-1.4.2.apk">下载 Plumira 1.4.2 APK</a></p>
+  </div>
+</div>
+<p class="small">Windows 备用安装包未做代码签名，Windows SmartScreen 可能提示；建议优先使用 Microsoft Store 版本。Android APK 使用发布签名（CN=Plumira），以后安装同一签名的更新可直接覆盖。</p>
+
 <div class="features">
   <div class="card"><b>自选模型</b><span>DeepSeek、通义千问，或任何 OpenAI 兼容接口</span></div>
   <div class="card"><b>人设与记忆</b><span>多个人设、长期记忆，聊起来更像“她”</span></div>
